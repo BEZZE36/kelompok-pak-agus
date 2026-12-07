@@ -1,0 +1,6 @@
+<script setup>
+import { FileText, Info } from '@/components/Icons';
+import OfflineDownloadButton from '@/components/UI/OfflineDownloadButton.vue';
+defineProps({ flora: { type: Object, required: true } });
+</script>
+<template><section class="public-detail-panel"><header class="public-detail-panel__header"><span class="public-detail-panel__icon"><FileText class="h-5 w-5" /></span><div><h2 class="font-bold text-gray-950 dark:text-white">Tentang flora</h2><p class="text-xs text-gray-500 dark:text-gray-400">Informasi botani dan konservasi</p></div></header><blockquote v-if="flora.short_description" class="mx-5 mt-5 border-l-2 border-amber-500 pl-4 text-sm italic leading-7 text-gray-600 dark:text-gray-300">{{ flora.short_description }}</blockquote><div class="public-article-body" v-html="flora.description" /><footer class="mx-5 mb-5 flex items-start gap-2 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-slate-700 dark:text-gray-400"><Info class="mt-0.5 h-4 w-4 flex-none" />Informasi resmi dari Balai Besar Taman Nasional Lore Lindu</footer><div class="px-5 pb-5"><OfflineDownloadButton :entityId="flora.id" entityType="flora" :entitySlug="flora.slug" :images="[flora.primary_image_url, ...(flora.images ? flora.images.map(item => item.image_url) : [])]" /></div></section></template>

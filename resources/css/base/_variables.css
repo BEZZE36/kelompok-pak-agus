@@ -1,0 +1,92 @@
+/* ============================================================================
+   CSS VARIABLES - TNLL Design System Tokens
+   Brand palette lives in @theme (resources/css/app.css) so Tailwind utilities
+   and plain CSS share a single source of truth. This file only defines
+   semantic aliases, shape, shadow, focus, layer, and motion tokens.
+   ============================================================================ */
+
+:root {
+    /* Font Family - single family, self-hosted */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* ---- Semantic surface & text (light mode) ---- */
+    --color-bg: #f6f8f6;                    /* app background: soft off-white */
+    --color-surface: #ffffff;              /* card / panel */
+    --color-surface-muted: #eef2ef;        /* subtle inset surfaces */
+    --color-text-strong: #101917;          /* charcoal headings */
+    --color-text: #1f2d28;                 /* charcoal body */
+    --color-text-secondary: #4c5b54;       /* secondary copy */
+    --color-text-muted: #6b7a72;           /* hints, captions */
+    --color-border: #d7ded9;               /* soft green-gray border */
+    --color-border-strong: #b9c4bd;
+
+    /* ---- Brand accent (used sparingly) ---- */
+    --color-accent: #e8a33d;
+    --color-accent-soft: #f6e3c2;
+
+    /* ---- Semantic status (informational use ONLY) ---- */
+    --color-status-success: #1e7d46;
+    --color-status-success-surface: #e3f4e9;
+    --color-status-warning: #a05f00;
+    --color-status-warning-surface: #fdf0d9;
+    --color-status-danger: #c0322b;
+    --color-status-danger-surface: #fde7e5;
+    --color-status-info: #1d64b8;
+    --color-status-info-surface: #e2eefb;
+
+    /* ---- Shape ---- */
+    --radius-card: 16px;
+    --radius-control: 11px;
+    --radius-modal: 18px;
+    --radius-pill: 9999px;
+
+    /* ---- Elevation: thin shadows for hierarchy only ---- */
+    --shadow-xs: 0 1px 2px rgba(7, 27, 23, 0.05);
+    --shadow-sm: 0 1px 3px rgba(7, 27, 23, 0.06), 0 1px 2px rgba(7, 27, 23, 0.04);
+    --shadow-md: 0 4px 12px rgba(7, 27, 23, 0.08);
+    --shadow-lg: 0 12px 32px rgba(7, 27, 23, 0.14);
+
+    /* ---- Focus ring ---- */
+    --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px rgba(21, 122, 87, 0.55);
+    --focus-ring-offset: 2px;
+
+    /* ---- Z-index layers ---- */
+    --z-base: 0;
+    --z-sticky: 30;
+    --z-navbar: 50;
+    --z-dropdown: 60;
+    --z-drawer: 70;
+    --z-modal: 80;
+    --z-toast: 90;
+    --z-tooltip: 95;
+
+    /* ---- Control sizing ---- */
+    --control-height-sm: 36px;
+    --control-height-md: 42px;
+    --control-touch-min: 44px;            /* mobile touch target */
+
+    /* ---- Motion ---- */
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark {
+    --color-bg: #0b111b;
+    --color-surface: #151f2c;
+    --color-surface-muted: #1b2736;
+    --color-text-strong: #f2f5f8;
+    --color-text: #e3e9ef;
+    --color-text-secondary: #b6c0cc;
+    --color-text-muted: #8996a5;
+    --color-border: #2b394a;
+    --color-border-strong: #3a4a5d;
+    --color-accent: #ffffff;
+    --color-accent-soft: rgba(255, 255, 255, 0.06);
+    --shadow-xs: 0 1px 2px rgba(2, 6, 12, 0.22);
+    --shadow-sm: 0 2px 8px rgba(2, 6, 12, 0.25);
+    --shadow-md: 0 12px 28px rgba(2, 6, 12, 0.3);
+    --shadow-lg: 0 24px 54px rgba(2, 6, 12, 0.38);
+    --focus-ring: 0 0 0 2px #0b111b, 0 0 0 4px rgba(16, 185, 129, 0.6);
+}

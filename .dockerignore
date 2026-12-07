@@ -1,0 +1,43 @@
+# VCS & IDE
+.git
+.github
+.idea
+.vscode
+.fleet
+.zed
+.nova
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies (di-install saat build)
+/node_modules
+/vendor
+
+# Build artifacts (dibangun ulang di dalam image)
+/public/build
+/public/hot
+/public/storage
+
+# Runtime storage (tidak boleh ikut ke image)
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/testing
+/storage/*.key
+
+# Data legacy (dump MySQL lama, backup image, upload lokal lama).
+# File persistent hidup di Backblaze B2, bukan di image.
+/storage/app/backups
+/storage/app/image_backup_*
+/storage/app/legacy-export
+/storage/app/public/*
+!/storage/app/public/.gitignore
+
+# Misc
+*.log
+.DS_Store
+Thumbs.db

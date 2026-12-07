@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>TNLL Explore - Blog</title>
+  <link>https://tamannasionallorelindu.com/blog</link>
+  <description>Artikel terbaru tentang Taman Nasional Lore Lindu</description>
+  <language>id</language>
+  <atom:link href="https://tamannasionallorelindu.com/feed-blog.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Sat, 29 Aug 2026 20:47:56 +0800</lastBuildDate>
+</channel>
+</rss>

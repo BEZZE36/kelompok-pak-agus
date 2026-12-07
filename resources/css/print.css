@@ -1,0 +1,107 @@
+/**
+ * Print-Friendly Styles for TNLL
+ * Optimizes detail pages for clean printing
+ */
+@media print {
+    /* Hide non-essential elements */
+    nav,
+    .navbar,
+    .footer,
+    .sidebar,
+    .breadcrumb-nav,
+    .chat-widget,
+    .scroll-to-top,
+    .notification-panel,
+    .mobile-menu,
+    .search-bar,
+    .booking-cta,
+    .social-share,
+    .comment-form,
+    .related-content,
+    .pagination,
+    .loading-overlay,
+    button,
+    .btn,
+    [data-print-hide] {
+        display: none !important;
+    }
+
+    /* Reset page layout */
+    body {
+        background: white !important;
+        color: #000 !important;
+        font-size: 12pt;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Remove backgrounds and shadows */
+    *,
+    *::before,
+    *::after {
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        color: #000 !important;
+    }
+
+    /* Ensure content fills page width */
+    .container,
+    .content,
+    main,
+    article {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Optimize images */
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid;
+    }
+
+    /* Ensure readable links */
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        color: #666 !important;
+    }
+
+    a[href^="#"]::after,
+    a[href^="javascript"]::after {
+        content: "";
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+        page-break-after: avoid;
+        color: #000 !important;
+    }
+
+    h1 { font-size: 20pt; }
+    h2 { font-size: 16pt; }
+    h3 { font-size: 14pt; }
+
+    /* Tables */
+    table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+    }
+
+    th, td {
+        border: 1px solid #ccc !important;
+        padding: 8px !important;
+    }
+
+    /* Page breaks */
+    .page-break { page-break-before: always; }
+    p, li { orphans: 3; widows: 3; }
+
+    /* Print header */
+    @page {
+        margin: 2cm;
+    }
+}

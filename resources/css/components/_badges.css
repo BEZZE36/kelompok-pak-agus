@@ -1,0 +1,83 @@
+/* ============================================================================
+   BADGE COMPONENTS - Labels, Tags, and Indicators
+   Status colors are semantic ONLY: success / warning / danger / info.
+   ============================================================================ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    border: 1px solid transparent;
+}
+
+/* Semantic status badges (flat surfaces, no gradients) */
+.badge-success {
+    background: var(--color-status-success-surface);
+    color: var(--color-status-success);
+    border-color: rgba(30, 125, 70, 0.25);
+}
+
+.badge-warning {
+    background: var(--color-status-warning-surface);
+    color: var(--color-status-warning);
+    border-color: rgba(160, 95, 0, 0.25);
+}
+
+.badge-danger {
+    background: var(--color-status-danger-surface);
+    color: var(--color-status-danger);
+    border-color: rgba(192, 50, 43, 0.25);
+}
+
+.badge-info {
+    background: var(--color-status-info-surface);
+    color: var(--color-status-info);
+    border-color: rgba(29, 100, 184, 0.25);
+}
+
+.badge-neutral {
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+}
+
+/* Legacy aliases - kept so existing pages keep rendering while pages are
+   migrated to StatusBadge; these now map to the semantic tokens above. */
+.badge-green { background: var(--color-status-success-surface); color: var(--color-status-success); }
+.badge-red { background: var(--color-status-danger-surface); color: var(--color-status-danger); }
+.badge-yellow { background: var(--color-status-warning-surface); color: var(--color-status-warning); }
+.badge-blue { background: var(--color-status-info-surface); color: var(--color-status-info); }
+.badge-gray { background: var(--color-surface-muted); color: var(--color-text-secondary); }
+
+.badge-primary {
+    background: var(--color-primary-600);
+    color: #ffffff;
+}
+
+/* Section Badge - quiet pill for section eyebrows */
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-primary-50);
+    border: 1px solid var(--color-primary-200);
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary-700);
+    margin-bottom: 1rem;
+}
+
+.section-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary-500);
+    border-radius: 50%;
+}

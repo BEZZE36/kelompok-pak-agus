@@ -1,0 +1,28 @@
+/* ============================================================================
+   UTILITY CLASSES - Minimal shared helpers
+   Line clamps are provided natively by Tailwind 4 (line-clamp-*).
+   ============================================================================ */
+
+/* Quiet glass surfaces for overlays on photography */
+.glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.glass-dark {
+    background: rgba(7, 27, 23, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Responsive visibility helpers */
+@media (max-width: 640px) {
+    .hide-mobile { display: none; }
+}
+
+@media (min-width: 641px) {
+    .hide-desktop { display: none; }
+}

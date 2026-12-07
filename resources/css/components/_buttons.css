@@ -1,0 +1,112 @@
+/* ============================================================================
+   BUTTON COMPONENTS - Core Buttons
+   ============================================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-control);
+    transition: background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+    cursor: pointer;
+    position: relative;
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Primary Button - solid forest green, no gradient */
+.btn-primary {
+    background: var(--color-primary-600);
+    color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-700);
+}
+
+.btn-primary:active {
+    background: var(--color-primary-800);
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-primary-700);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-50);
+}
+
+/* Outline Button */
+.btn-outline {
+    border: 1px solid var(--color-primary-600);
+    color: var(--color-primary-700);
+    background: transparent;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background: var(--color-primary-600);
+    color: #ffffff;
+}
+
+/* White Button (on dark/photo backgrounds) */
+.btn-white {
+    background: #ffffff;
+    color: var(--color-primary-700);
+}
+
+.btn-white:hover:not(:disabled) {
+    background: var(--color-primary-50);
+}
+
+/* Ghost Button (on dark/photo backgrounds) */
+.btn-ghost {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Button Sizes */
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}

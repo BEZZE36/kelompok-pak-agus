@@ -1,0 +1,585 @@
+/* ============================================================================
+   DARK MODE - Comprehensive Theme Override
+   ============================================================================
+   Activated by .dark class on <html> (set by useTheme composable)
+   Covers: backgrounds, cards, navbar, sections, text, forms, borders, etc.
+   ============================================================================ */
+
+/* ---- CSS Variables ---- */
+.dark {
+    --dm-bg: #0b111b;
+    --dm-bg-secondary: #111a27;
+    --dm-bg-card: #151f2c;
+    --dm-bg-elevated: #1b2736;
+    --dm-text: #f2f5f8;
+    --dm-text-secondary: #b6c0cc;
+    --dm-text-muted: #8996a5;
+    --dm-border: rgba(148, 163, 184, 0.2);
+    --dm-accent: #ffffff;
+    --dm-accent-soft: rgba(255, 255, 255, 0.06);
+    color-scheme: dark;
+}
+
+/* ==========================================================================
+   BODY & GLOBAL
+   ========================================================================== */
+html.dark body {
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+/* Root layout wrapper */
+html.dark .min-h-screen {
+    background: var(--dm-bg) !important;
+}
+
+/* Smooth transition for theme switching */
+html {
+    transition: background-color 0.3s ease;
+}
+
+html.dark ::selection {
+    background: rgba(16, 185, 129, 0.32);
+    color: #ecfdf5;
+}
+
+/* ==========================================================================
+   BACKGROUNDS - Tailwind Utility Overrides using @layer
+   ========================================================================== */
+
+/* White backgrounds → dark card */
+html.dark .bg-white {
+    background-color: var(--dm-bg-card) !important;
+}
+
+/* Gray/slate light backgrounds → dark secondary */
+html.dark .bg-gray-50,
+html.dark .bg-slate-50,
+html.dark .bg-gray-100,
+html.dark .bg-slate-100 {
+    background-color: var(--dm-bg-secondary) !important;
+}
+
+html.dark .bg-gray-200,
+html.dark .bg-slate-200 {
+    background-color: var(--dm-bg-elevated) !important;
+}
+
+/* Gradient backgrounds with white/gray → dark equivalents */
+html.dark [class*="from-white"],
+html.dark [class*="via-white"],
+html.dark [class*="to-white"] {
+    --tw-gradient-from: var(--dm-bg) !important;
+    --tw-gradient-to: var(--dm-bg) !important;
+}
+
+html.dark [class*="from-slate-50"],
+html.dark [class*="via-slate-50"],
+html.dark [class*="to-slate-50"],
+html.dark [class*="from-gray-50"],
+html.dark [class*="via-gray-50"],
+html.dark [class*="to-gray-50"] {
+    --tw-gradient-from: var(--dm-bg-secondary) !important;
+    --tw-gradient-to: var(--dm-bg-secondary) !important;
+}
+
+/* Section gradient backgrounds - override entire gradient */
+html.dark .bg-gradient-to-b.from-white,
+html.dark .bg-gradient-to-br.from-white,
+html.dark .bg-gradient-to-r.from-white,
+html.dark section[class*="from-white"][class*="to-white"] {
+    background: var(--dm-bg) !important;
+}
+
+html.dark section[class*="bg-gradient"] {
+    background: linear-gradient(180deg, var(--dm-bg), var(--dm-bg-secondary), var(--dm-bg)) !important;
+}
+
+/* Decorative blobs in sections */
+html.dark [class*="bg-emerald-100"],
+html.dark [class*="bg-cyan-100"],
+html.dark [class*="bg-teal-100"],
+html.dark [class*="bg-blue-100"] {
+    opacity: 0.15 !important;
+}
+
+/* ==========================================================================
+   TEXT COLORS
+   ========================================================================== */
+html.dark .text-gray-950,
+html.dark .text-slate-950,
+html.dark .text-gray-900,
+html.dark .text-slate-900,
+html.dark .text-black {
+    color: var(--dm-text) !important;
+}
+
+html.dark .text-gray-800,
+html.dark .text-slate-800 {
+    color: #e2e8f0 !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-slate-700 {
+    color: #cbd5e1 !important;
+}
+
+html.dark .text-gray-600,
+html.dark .text-slate-600 {
+    color: var(--dm-text-secondary) !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-slate-500 {
+    color: var(--dm-text-muted) !important;
+}
+
+html.dark .text-gray-400 {
+    color: #64748b !important;
+}
+
+/* ==========================================================================
+   BORDERS
+   ========================================================================== */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300,
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+    border-color: var(--dm-border) !important;
+}
+
+html.dark [class*="border-gray-200\\/"] {
+    border-color: var(--dm-border) !important;
+}
+
+html.dark .divide-gray-100>*+*,
+html.dark .divide-gray-200>*+* {
+    border-color: var(--dm-border) !important;
+}
+
+html.dark hr {
+    border-color: var(--dm-border);
+}
+
+/* ==========================================================================
+   SHADOWS
+   ========================================================================== */
+html.dark .shadow-sm,
+html.dark .shadow,
+html.dark .shadow-md,
+html.dark .shadow-lg,
+html.dark .shadow-xl {
+    --tw-shadow-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+html.dark .navbar-scrolled {
+    background-color: rgba(11, 17, 27, 0.96) !important;
+    border-bottom: 1px solid var(--dm-border);
+}
+
+html.dark .navbar-transparent {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+}
+
+html.dark nav .bg-white\/95 {
+    background: rgba(30, 41, 59, 0.98) !important;
+}
+
+html.dark .nav-arrow-enhanced,
+html.dark .nav-arrow-mobile {
+    background: var(--dm-bg-card);
+    border-color: var(--dm-border);
+    color: #e2e8f0;
+}
+
+html.dark .nav-arrow-enhanced:hover {
+    background: rgba(16, 185, 129, 0.15);
+    color: #fff;
+}
+
+/* ==========================================================================
+   CARD COMPONENTS
+   ========================================================================== */
+
+/* Base card */
+html.dark .card {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: var(--dm-border);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .card:hover {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* Destination card */
+html.dark .card-destination {
+    background: var(--dm-bg-card);
+}
+
+/* Bento cards */
+html.dark .bento-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(30, 41, 59, 0.85));
+    border-color: var(--dm-border);
+}
+
+html.dark .bento-card-accent {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(20, 184, 166, 0.08));
+}
+
+html.dark .bento-card-secondary {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(96, 165, 250, 0.1));
+}
+
+/* Stat cards */
+html.dark .stat-card {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.7));
+    border-color: var(--dm-border);
+}
+
+html.dark .stat-card-enhanced {
+    border-color: var(--dm-border);
+}
+
+html.dark .stat-card-enhanced::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Skeleton card */
+html.dark .skeleton-card {
+    background: var(--dm-bg-card);
+    border-color: var(--dm-border);
+}
+
+/* Gallery card */
+html.dark .gallery-card-enhanced {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Glass premium card (already looks good on dark) */
+html.dark .card-glass-premium {
+    background: rgba(30, 41, 59, 0.3);
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+/* ==========================================================================
+   FORM COMPONENTS
+   ========================================================================== */
+html.dark .form-input {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+
+html.dark .form-input::placeholder {
+    color: var(--dm-text-muted);
+}
+
+html.dark .form-input:focus {
+    border-color: rgba(16, 185, 129, 0.6);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    background: var(--dm-bg-secondary);
+}
+
+html.dark .form-input:hover:not(:focus) {
+    border-color: #475569;
+}
+
+html.dark .form-label {
+    color: #cbd5e1;
+}
+
+/* Native inputs */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+    background-color: var(--dm-bg-secondary) !important;
+    color: var(--dm-text) !important;
+    border-color: var(--dm-border) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: var(--dm-text-muted) !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+    border-color: rgba(16, 185, 129, 0.6) !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
+}
+
+/* ==========================================================================
+   SPECIFIC TAILWIND PATTERNS (in Vue components)
+   ========================================================================== */
+
+/* White bg cards with border (destination cards, etc.) */
+html.dark div[class*="bg-white"][class*="border"] {
+    background-color: var(--dm-bg-card) !important;
+    border-color: var(--dm-border) !important;
+}
+
+/* Progress bars */
+html.dark .bg-gray-200.rounded-full,
+html.dark div[class*="bg-gray-200"][class*="rounded-full"] {
+    background-color: var(--dm-bg-elevated) !important;
+}
+
+/* Badges with emerald/teal backgrounds - keep as is, they look fine */
+
+/* Dropdown menus */
+html.dark [class*="bg-white"][class*="rounded"][class*="shadow"] {
+    background-color: var(--dm-bg-card) !important;
+    border: 1px solid var(--dm-border);
+}
+
+/* Hover states */
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover {
+    background-color: var(--dm-bg-elevated) !important;
+}
+
+html.dark .hover\:bg-violet-50:hover {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+}
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+html.dark ::-webkit-scrollbar-track {
+    background: var(--dm-bg);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.35);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.55);
+}
+
+/* ==========================================================================
+   VIDEO FRAME
+   ========================================================================== */
+html.dark .video-frame-premium {
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   MODALS & OVERLAYS
+   ========================================================================== */
+html.dark [class*="bg-white"][class*="rounded"][class*="max-w-"] {
+    background-color: var(--dm-bg-card) !important;
+}
+
+/* ==========================================================================
+   FOOTER - Already dark, minimal overrides
+   ========================================================================== */
+/* Footer is already dark themed, so no changes needed */
+
+/* ==========================================================================
+   MOBILE MENU
+   ========================================================================== */
+html.dark .bg-white\/98 {
+    background-color: rgba(11, 17, 27, 0.98) !important;
+}
+
+/* ==========================================================================
+   PRIMARY COLOR OVERRIDES — Keep emerald green in dark mode
+   Green brand colors stay green, just slightly lighter for dark bg contrast.
+   NO MORE YELLOW/AMBER — all greens remain green.
+   ========================================================================== */
+
+/* Primary text — lighten for readability on dark */
+html.dark [class*="text-primary-"] {
+    color: #6ee7b7 !important;
+}
+
+/* Border primary — emerald glow */
+html.dark [class*="border-primary-"] {
+    border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Primary backgrounds — soft/light → subtle emerald glow */
+html.dark .bg-primary-50,
+html.dark .bg-primary-100,
+html.dark [class*="bg-primary-900"] {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Primary backgrounds — solid → deep emerald */
+html.dark .bg-primary-500,
+html.dark .bg-primary-600,
+html.dark .bg-primary-700 {
+    background-color: #059669 !important;
+}
+
+/* Light emerald/green/teal backgrounds → subtle glow */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100,
+html.dark .bg-green-50,
+html.dark .bg-green-100,
+html.dark .bg-teal-50,
+html.dark .bg-teal-100,
+html.dark .bg-cyan-50,
+html.dark .bg-cyan-100 {
+    background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Mapped dark utility classes */
+html.dark .dark\:bg-\[\#0e2620\],
+html.dark .dark\:bg-\[\#10281f\] {
+    background-color: var(--dm-bg-card) !important;
+}
+
+html.dark .dark\:bg-\[\#16342a\] {
+    background-color: var(--dm-bg-elevated) !important;
+}
+
+html.dark .dark\:border-\[\#1d4335\] {
+    border-color: var(--dm-border) !important;
+}
+
+/* ==========================================================================
+   ANNOUNCEMENT & BANNERS
+   ========================================================================== */
+html.dark [class*="bg-gradient-to-r"][class*="from-emerald-50"] {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Tooltip backgrounds */
+html.dark [role="tooltip"] {
+    background-color: var(--dm-bg-elevated) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text) !important;
+}
+
+/* Tables */
+html.dark table {
+    color: var(--dm-text);
+}
+
+html.dark th {
+    background-color: var(--dm-bg-secondary) !important;
+    border-color: var(--dm-border) !important;
+    color: #cbd5e1;
+}
+
+html.dark td {
+    border-color: var(--dm-border) !important;
+}
+
+html.dark tr:hover td {
+    background-color: rgba(30, 41, 59, 0.5) !important;
+}
+
+/* Search modal */
+html.dark .search-overlay {
+    background-color: var(--dm-bg-card) !important;
+}
+
+/* Pagination */
+html.dark [class*="bg-white"][class*="border"][class*="px-"] {
+    background-color: var(--dm-bg-card) !important;
+    border-color: var(--dm-border) !important;
+    color: var(--dm-text-secondary) !important;
+}
+
+/* Skeleton loading animations */
+html.dark .animate-pulse {
+    opacity: 0.5;
+}
+
+html.dark [class*="bg-gray-200"].animate-pulse,
+html.dark [class*="bg-gray-300"].animate-pulse {
+    background-color: var(--dm-bg-elevated) !important;
+}
+
+/* ==========================================================================
+   CHATBOT DARK MODE OVERRIDES
+   ========================================================================== */
+
+/* Chat window */
+html.dark .chat-window {
+    background: rgba(11, 17, 27, 0.97) !important;
+    border-color: rgba(148, 163, 184, 0.15) !important;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Chat window internal glowing gradients - hide in dark */
+html.dark .chat-window > .bg-gradient-to-br {
+    opacity: 0 !important;
+}
+
+/* Chat header */
+html.dark .chat-window > div[class*="border-b"][class*="bg-white"] {
+    background: rgba(21, 31, 44, 0.95) !important;
+    border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* Chat mode tabs */
+html.dark .chat-window div[class*="border-b"][class*="bg-white/50"] {
+    background: rgba(17, 26, 39, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* Chat input area */
+html.dark .chat-window div[class*="border-t"][class*="bg-white"] {
+    background: rgba(21, 31, 44, 0.95) !important;
+    border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+/* Chat message bot bubble */
+html.dark .chat-window .bg-white.text-gray-800 {
+    background: rgba(30, 41, 59, 0.8) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(148, 163, 184, 0.15) !important;
+}
+
+/* Close button in chat */
+html.dark .chat-window button[class*="bg-gray-100"] {
+    background: rgba(30, 41, 59, 0.8) !important;
+    color: #94a3b8 !important;
+}
+
+html.dark .chat-window button[class*="bg-gray-100"]:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+}
+
+/* Quick action buttons in chat */
+html.dark .chat-window button[class*="bg-white"][class*="border-emerald"] {
+    background: rgba(30, 41, 59, 0.7) !important;
+    border-color: rgba(16, 185, 129, 0.25) !important;
+    color: #cbd5e1 !important;
+}
+
+html.dark .chat-window button[class*="bg-white"][class*="border-emerald"]:hover {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+    color: #6ee7b7 !important;
+}
+
+/* System message in chat */
+html.dark .chat-window div[class*="bg-gray-100"][class*="rounded-full"] {
+    background: rgba(30, 41, 59, 0.6) !important;
+    color: #94a3b8 !important;
+}
+
+/* Chat tooltip on hover */
+html.dark .animate-tooltip-bounce {
+    background: var(--dm-bg-card) !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+html.dark .animate-tooltip-bounce .border-l-white {
+    border-left-color: var(--dm-bg-card) !important;
+}

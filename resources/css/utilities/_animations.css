@@ -1,0 +1,28 @@
+/* ============================================================================
+   ANIMATION UTILITIES - Minimal, purposeful motion only
+   Entrance animations are reserved for public hero sections.
+   prefers-reduced-motion is honored globally in _performance.css.
+   ============================================================================ */
+
+/* Fade In Up Animation - hero/section entrance */
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s var(--ease-standard) both;
+}
+
+/* Animation Delays */
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+
+/* Subtle hover elevation (no glow) */
+.hover-glow {
+    transition: box-shadow var(--duration-base) var(--ease-standard),
+        transform var(--duration-base) var(--ease-standard);
+}
+
+.hover-glow:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}

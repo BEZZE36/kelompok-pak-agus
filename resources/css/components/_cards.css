@@ -1,0 +1,52 @@
+/* ============================================================================
+   CARD COMPONENTS - TNLL card family
+   Flat surfaces, thin shadows for hierarchy, no gradient decorations.
+   ============================================================================ */
+
+/* Base card: solid surface, 16px radius, subtle border */
+.card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Hover elevation reserved for interactive cards only */
+.card-interactive {
+    transition: box-shadow var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard);
+}
+
+.card-interactive:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-300);
+}
+
+/* Stats Card - used by admin dashboards (145 usages) */
+.stat-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+}
+
+/* Image-bearing content card (public listings) */
+.card-media {
+    overflow: hidden;
+    position: relative;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-xs);
+    transition: box-shadow var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard);
+}
+
+.card-media:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary-300);
+}
+
+.card-media .content-overlay {
+    background: linear-gradient(to top, rgba(7, 27, 23, 0.88) 0%, rgba(7, 27, 23, 0.45) 55%, transparent 100%);
+}

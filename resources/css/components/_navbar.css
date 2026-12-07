@@ -1,0 +1,46 @@
+/* ============================================================================
+   NAVBAR STYLES - Shared navigation styling
+   ============================================================================ */
+
+/* Active nav item - clear, flat state indicator (no glow animation) */
+.nav-active {
+    position: relative;
+}
+
+.nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 3px;
+    background: var(--color-primary-500);
+    border-radius: var(--radius-pill);
+}
+
+.nav-item.nav-active {
+    background: var(--color-primary-50);
+    border: 1px solid var(--color-primary-200);
+}
+
+/* Mobile Menu Animation (Vue <Transition> classes) */
+.mobile-menu-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.mobile-menu-enter-active {
+    transition: opacity var(--duration-base) var(--ease-standard),
+        transform var(--duration-base) var(--ease-standard);
+}
+
+.mobile-menu-leave-active {
+    transition: opacity var(--duration-fast) var(--ease-standard),
+        transform var(--duration-fast) var(--ease-standard);
+}
+
+.mobile-menu-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}

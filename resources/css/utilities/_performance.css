@@ -1,0 +1,258 @@
+/* ============================================================================
+   PERFORMANCE & REDUCED MOTION
+   ==========================================================================
+   NOTE: `prefers-reduced-motion` is a WCAG 2.2 AA requirement. This file
+   previously FORCED animations to play against the user's OS setting —
+   that override has been removed. Below, reduced motion is honored:
+   decorative/infinite animations are disabled, essential feedback
+   (spinners) is kept but made instant.
+   ============================================================================ */
+
+/* GPU Acceleration Hints */
+.particle,
+.destination-card-3d .card-inner,
+.destination-card-3d .card-image,
+.stat-card-premium,
+.bento-card,
+.floating-badge,
+.btn-cta-glow {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Layout containment */
+.particle {
+    contain: strict;
+}
+
+.stat-card-premium,
+.bento-card,
+.destination-card-3d {
+    contain: layout style paint;
+}
+
+/* Mobile performance optimizations */
+@media (max-width: 768px) {
+
+    .stat-card-premium,
+    .card-glass-premium {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
+
+/* Standard (non-reduced) motion defaults for common elements.
+   Kept minimal and transform/opacity-only. */
+html button,
+html .btn,
+html a,
+html [role="button"],
+body button,
+body .btn,
+body a,
+body [role="button"] {
+    transition: color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard),
+        opacity var(--duration-fast) var(--ease-standard);
+}
+
+html [class*="card"],
+body [class*="card"] {
+    transition: box-shadow var(--duration-base) var(--ease-standard),
+        border-color var(--duration-base) var(--ease-standard),
+        transform var(--duration-base) var(--ease-standard);
+}
+
+html input,
+html textarea,
+html select {
+    transition: border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+/* ============================================================================
+   REDUCED MOTION - honor the user's OS-level preference (WCAG 2.2)
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Decorative/infinite animations are fully disabled */
+    .animate-float,
+    .animate-float-slow,
+    .animate-float-medium,
+    .animate-float-particle,
+    .animate-float-particle-delayed,
+    .animate-pulse,
+    .animate-ping,
+    .animate-bounce,
+    .gradient-text-animated,
+    .btn-cta-glow::before,
+    .scroll-wheel,
+    .particle {
+        animation: none !important;
+    }
+
+    /* Essential progress feedback stays visible but static */
+    .animate-spin,
+    svg.animate-spin,
+    [class*="animate-spin"],
+    .spinner,
+    .loading-spinner {
+        animation-duration: 1.5s !important;
+    }
+
+    .skeleton,
+    .animate-shimmer,
+    [class*="skeleton"] {
+        animation: none !important;
+    }
+}
+
+/* ============================================================================
+   IMAGE PERFORMANCE OPTIMIZATIONS
+   Global utilities for faster image loading and rendering
+   ============================================================================ */
+
+/* Content-visibility for image cards (render only when visible) */
+.img-lazy-render,
+.gallery-card,
+.article-card,
+.flora-card,
+.fauna-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 300px;
+}
+
+/* Native aspect ratio containers (prevents CLS) */
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-video { aspect-ratio: 16 / 9; }
+.aspect-photo { aspect-ratio: 4 / 3; }
+.aspect-portrait { aspect-ratio: 3 / 4; }
+.aspect-wide { aspect-ratio: 21 / 9; }
+.aspect-auto { aspect-ratio: auto; }
+
+/* Image optimization base class */
+.img-optimized {
+    object-fit: cover;
+    background-color: #f3f4f6;
+    image-rendering: auto;
+}
+
+/* High quality images (hero, featured) */
+.img-high-quality {
+    image-rendering: high-quality;
+    -webkit-image-rendering: high-quality;
+}
+
+/* Crisp images (icons, logos) */
+.img-crisp {
+    image-rendering: crisp-edges;
+    -webkit-image-rendering: crisp-edges;
+}
+
+/* Fade-in effect for lazy loaded images */
+.img-fade-in {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+.img-fade-in.loaded {
+    opacity: 1;
+}
+
+/* Blur-up placeholder effect */
+.img-blur-up {
+    filter: blur(20px);
+    transform: scale(1.1);
+    transition: filter 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.img-blur-up.loaded {
+    filter: blur(0);
+    transform: scale(1);
+}
+
+/* Image container with skeleton loading */
+.img-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.img-skeleton.loaded {
+    background: transparent;
+    animation: none;
+}
+
+/* GPU-accelerated image transforms */
+.img-gpu {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Hover zoom effect (optimized) */
+.img-hover-zoom {
+    overflow: hidden;
+}
+
+.img-hover-zoom img {
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* Gallery grid optimization */
+.gallery-grid {
+    contain: layout style;
+}
+
+.gallery-grid > * {
+    contain: layout style paint;
+}
+
+/* Preload hints for LCP images */
+.img-lcp {
+    /* Priority hint via fetchpriority attribute in HTML */
+    content-visibility: visible !important;
+}
+
+/* Print optimization - hide decorative images */
+@media print {
+    .img-decorative,
+    .bg-pattern,
+    .particle {
+        display: none !important;
+    }
+}
+
+/* Dark mode image adjustments */
+@media (prefers-color-scheme: dark) {
+    .img-invert-dark {
+        filter: invert(1) hue-rotate(180deg);
+    }
+    
+    .img-dim-dark {
+        filter: brightness(0.9);
+    }
+}

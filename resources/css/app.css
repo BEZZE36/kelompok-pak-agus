@@ -1,0 +1,126 @@
+/* ============================================================================
+   TNLL EXPLORE - MODULAR CSS IMPORT HUB
+   ============================================================================
+
+   Design system: TNLL Forest — tokens in @theme (below) and
+   ./base/_variables.css. Fonts are self-hosted (public/fonts).
+   Only CSS in active use is imported; decorative gradients/glows removed.
+
+   ============================================================================ */
+
+@import 'tailwindcss';
+@source "../js/**/*.vue";
+@source "../js/**/*.js";
+@source "../../resources/views/**/*.blade.php";
+@source "./**/*.css";
+
+/* ==========================================================================
+   TAILWIND 4 THEME - TNLL Forest Palette (single source of truth)
+   ========================================================================== */
+@theme {
+   /* Primary - mature TNLL forest green (not neon) */
+   --color-primary-50: #f0f7f2;
+   --color-primary-100: #dcefe3;
+   --color-primary-200: #b9dfc9;
+   --color-primary-300: #8dc9a8;
+   --color-primary-400: #57ab81;
+   --color-primary-500: #2c8a63;
+   --color-primary-600: #157a57;
+   --color-primary-700: #0e5f42;
+   --color-primary-800: #0b4d36;
+   --color-primary-900: #083a29;
+   --color-primary-950: #04241a;
+
+   /* Forest deep - institutional dark surface (sidebar, footer, hero overlay) */
+   --color-forest-deep: #071b17;
+   --color-forest-surface: #0c211b;
+   --color-forest-raised: #123027;
+   --color-forest-border: #1d4335;
+   --color-forest-text: #e8f2ed;
+   --color-forest-text-muted: #9db5aa;
+
+   /* Semantic status colors - informational meaning only (generate Tailwind utilities) */
+   --color-status-success: #1e7d46;
+   --color-status-warning: #a05f00;
+   --color-status-danger: #c0322b;
+   --color-status-info: #1d64b8;
+}
+
+/* Self-hosted Plus Jakarta Sans - latin subset, swap, limited weights */
+@font-face {
+   font-family: 'Plus Jakarta Sans';
+   font-style: normal;
+   font-display: swap;
+   font-weight: 400;
+   src: url('/fonts/plus-jakarta-sans-latin-400.woff2') format('woff2');
+   unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+   font-family: 'Plus Jakarta Sans';
+   font-style: normal;
+   font-display: swap;
+   font-weight: 500;
+   src: url('/fonts/plus-jakarta-sans-latin-500.woff2') format('woff2');
+   unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+   font-family: 'Plus Jakarta Sans';
+   font-style: normal;
+   font-display: swap;
+   font-weight: 600;
+   src: url('/fonts/plus-jakarta-sans-latin-600.woff2') format('woff2');
+   unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+   font-family: 'Plus Jakarta Sans';
+   font-style: normal;
+   font-display: swap;
+   font-weight: 700;
+   src: url('/fonts/plus-jakarta-sans-latin-700.woff2') format('woff2');
+   unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+   font-family: 'Plus Jakarta Sans';
+   font-style: normal;
+   font-display: swap;
+   font-weight: 800;
+   src: url('/fonts/plus-jakarta-sans-latin-800.woff2') format('woff2');
+   unicode-range: U+0000-00FF, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+@import './base/_variables.css';
+@import './base/_darkmode.css';
+@import './base/_base.css';
+@import './base/_keyframes.css';
+
+/* ==========================================================================
+   LAYOUT STYLES
+   ========================================================================== */
+@import './layouts/_hero.css';
+
+/* ==========================================================================
+   COMPONENT STYLES
+   ========================================================================== */
+@import './components/_buttons.css';
+@import './components/_cards.css';
+@import './components/_forms.css';
+@import './components/_badges.css';
+@import './components/_modals.css';
+@import './components/_navbar.css';
+@import './components/_tinymce-content.css';
+@import './components/_public-content.css';
+
+/* ==========================================================================
+   UTILITY STYLES
+   ========================================================================== */
+@import './utilities/_utilities.css';
+@import './utilities/_animations.css';
+@import './utilities/_performance.css';
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+@import './print.css';
